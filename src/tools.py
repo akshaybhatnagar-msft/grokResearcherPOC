@@ -45,7 +45,7 @@ def web_search(query: str, num_results: int = 5) -> str:
 
 
 def query_database(query: str) -> str:
-    db_path = os.path.join(os.path.dirname(__file__), "northwind.db")
+    db_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "northwind.db")
 
     if not os.path.exists(db_path):
         try:

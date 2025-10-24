@@ -75,7 +75,7 @@ source .venv/bin/activate
 
 2. Run the research agent:
 ```bash
-python main.py
+python src/main.py
 ```
 
 3. Select your provider:
@@ -118,21 +118,22 @@ Try these research questions:
 
 ```
 grokResearcherPOC/
-├── grok_research_agent.py  # Core research agent class
-├── tools.py                # Tool implementations (search, database, calculate)
-├── main.py                 # Entry point with provider selection
-├── setup_northwind_db.py   # Database initialization script
-├── requirements.txt        # Python dependencies
-├── .env                    # Environment variables (not in git)
-├── .env.example           # Example environment file
-├── northwind.db           # SQLite database (auto-created)
-└── README.md              # This file
+├── src/
+│   ├── grok_research_agent.py  # Core research agent class
+│   ├── tools.py                # Tool implementations (search, database, calculate)
+│   ├── main.py                 # Entry point with provider selection
+│   └── setup_northwind_db.py   # Database initialization script
+├── requirements.txt            # Python dependencies
+├── .env                        # Environment variables (not in git)
+├── .env.example               # Example environment file
+├── northwind.db               # SQLite database (auto-created)
+└── README.md                  # This file
 ```
 
 ## Advanced Configuration
 
 ### Max Iterations
-Adjust the maximum number of research iterations in `main.py`:
+Adjust the maximum number of research iterations in `src/main.py`:
 ```python
 agent = GrokResearchAgent(
     provider=provider,
@@ -143,7 +144,7 @@ agent = GrokResearchAgent(
 ```
 
 ### Model Selection
-Change the model in `main.py`:
+Change the model in `src/main.py`:
 ```python
 model = "grok-4-fast-reasoning"  # or "grok-4-fast-non-reasoning"
 ```
@@ -163,7 +164,7 @@ Run `az login` before selecting Azure as provider
 The Northwind database is created automatically on first run. To recreate:
 ```bash
 rm northwind.db
-python setup_northwind_db.py
+python src/setup_northwind_db.py
 ```
 
 ## License

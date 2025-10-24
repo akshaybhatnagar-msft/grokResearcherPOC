@@ -6,7 +6,8 @@ import os
 
 load_dotenv()
 
-if not os.path.exists("northwind.db"):
+db_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "northwind.db")
+if not os.path.exists(db_path):
     print("[INFO] Setting up Northwind database...")
     setup_northwind_database()
 
