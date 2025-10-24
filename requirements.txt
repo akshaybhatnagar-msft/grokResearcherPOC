@@ -2,3 +2,6 @@ requests
 python-dotenv
 azure-identity
 google-search-results
+pytest
+pytest-mock
+pytest-cov
